@@ -25,6 +25,7 @@
 //     gives the closure date, only the year.
 //   - No factual claim about what other trackers plot or how far back their charts go.
 import AdSlot from '../../../components/AdSlot.astro';
+import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
 import PosterOffer from '../../../components/PosterOffer.astro';
 import LevelAlerts from '../../../components/LevelAlerts.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -194,6 +195,9 @@ const ld = [articleLd, datasetLd, speakableLd(PATH), authorLd(),
         </figcaption>
       </figure>
     </section>
+
+    {/* Sprint 17 S17-5: Free 7-day snapshot CSV + click-gated $9 Lake Powell historical CSV+XLSX offer (s17_lln_chart). */}
+    <HistoryExportOffer slug="lake-powell" place="powell-chart-history" refId="s17_lln_chart" />
 
     <AlmanacContext slug="lake-powell" level={live && reading ? reading.level_ft : null} asOf={live && reading ? reading.as_of : null} />
 

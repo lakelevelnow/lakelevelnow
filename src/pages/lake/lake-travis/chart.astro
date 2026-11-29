@@ -26,6 +26,7 @@
 import AdSlot from '../../../components/AdSlot.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AlmanacContext from '../../../components/AlmanacContext.astro';
+import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
 import {
   LAKES, getReading, fmtNum,
   TRAVIS_HISTORY, TRAVIS_HISTORY_MONTHLY, TRAVIS_HISTORY_SOURCE, TRAVIS_HISTORY_CATALOG,
@@ -236,6 +237,9 @@ const ld = [articleLd, datasetLd, speakableLd(PATH), authorLd(),
         <noscript><p style="font-size:14px;">The daily view needs JavaScript. The monthly chart above shows without it.</p></noscript>
       </div>
     </section>
+
+    {/* Sprint 17 S17-5: Free 7-day snapshot CSV + click-gated $9 Lake Travis historical CSV+XLSX offer (s17_lln_chart). */}
+    <HistoryExportOffer slug="lake-travis" place="travis-chart-history" refId="s17_lln_chart" />
 
     <AlmanacContext slug="lake-travis" level={liveFt} asOf={live && reading ? reading.as_of : null} />
 

@@ -12,6 +12,7 @@
 // claim about what the monthly figure samples (CDEC does not say on the data reply), and the
 // first-fill boundary is stated next to every figure it shapes.
 import AdSlot from '../../../components/AdSlot.astro';
+import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
 import AlmanacContext from '../../../components/AlmanacContext.astro';
 import { getReading } from '../../../lib/lakes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -169,6 +170,9 @@ const ld = [articleLd, datasetLd, speakableLd(PATH), authorLd(),
         </figcaption>
       </figure>
     </section>
+
+    {/* Sprint 17 S17-5: Free 7-day snapshot CSV + click-gated $9 historical CSV+XLSX offer (s17_lln_chart). */}
+    <HistoryExportOffer slug={c.slug} place="ca-chart-history" refId="s17_lln_chart" />
 
 
     <section class="section airy">
