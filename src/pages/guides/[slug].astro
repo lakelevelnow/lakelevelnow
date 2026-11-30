@@ -1,0 +1,303 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import HistoryExportOffer from '../../components/HistoryExportOffer.astro';
+import { S18_GUIDES, type S18Guide } from '../../data/s18-guides';
+import { getLake, getReading, fmtNum, powellRamps } from '../../lib/lakes';
+import { absUrl, breadcrumbLd, faqLd, orgRef, sourceFor } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return S18_GUIDES.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: S18Guide;
+}
+
+const { guide } = Astro.props;
+const path = `/guides/${guide.slug}/`;
+const lake = getLake(guide.lakeSlug);
+const reading = getReading(guide.lakeSlug);
+const liveElev = reading?.level_ft ?? null;
+const fullPool = lake?.full_pool_ft ?? null;
+const belowFull = liveElev != null && fullPool != null ? Math.round((fullPool - liveElev) * 100) / 100 : null;
+const pctFull = reading?.pct_full ?? null;
+const delta24h = reading?.delta_24h ?? null;
+const asOfRaw = reading?.as_of ?? '';
+const asOfFmt = asOfRaw
+  ? new Date(asOfRaw).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  : 'Latest gauge report';
+
+interface RampRow {
+  name: string;
+  minFt: number;
+  statusLabel: string;
+  statusClass: string;
+  marginText: string;
+  note: string;
+}
+
+const rawRamps = guide.usePowellLiveRamps
+  ? powellRamps().map((r) => ({
+      name: r.name,
+      minFt: r.minFt,
+      agencyNote: r.note,
+    }))
+  : guide.ramps;
+
+const rampRows: RampRow[] = rawRamps.map((r) => {
+  if (liveElev == null) {
+    return {
+      name: r.name,
+      minFt: r.minFt,
+      statusLabel: 'Verify locally',
+      statusClass: 's18-st-warn',
+      marginText: 'No live reading',
+      note: r.agencyNote,
+    };
+  }
+  const diff = Math.round((liveElev - r.minFt) * 10) / 10;
+  if (diff >= 5) {
+    return {
+      name: r.name,
+      minFt: r.minFt,
+      statusLabel: 'Above cutoff',
+      statusClass: 's18-st-open',
+      marginText: `+${fmtNum(diff, 1)} ft margin`,
+      note: r.agencyNote,
+    };
+  }
+  if (diff >= 0) {
+    return {
+      name: r.name,
+      minFt: r.minFt,
+      statusLabel: 'Marginal',
+      statusClass: 's18-st-warn',
+      marginText: `+${fmtNum(diff, 1)} ft margin`,
+      note: r.agencyNote,
+    };
+  }
+  return {
+    name: r.name,
+    minFt: r.minFt,
+    statusLabel: 'Below cutoff',
+    statusClass: 's18-st-closed',
+    marginText: `${fmtNum(diff, 1)} ft short`,
+    note: r.agencyNote,
+  };
+});
+
+const openCount = rampRows.filter((r) => r.statusClass === 's18-st-open' || r.statusClass === 's18-st-warn').length;
+const otherGuides = S18_GUIDES.filter((g) => g.slug !== guide.slug);
+const srcObj = sourceFor(reading?.feed || lake?.feed);
+
+const datasetLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': `${absUrl(path)}#dataset`,
+  name: `${guide.lakeName} 2026 Water Level and Boat Ramp Elevation Dataset`,
+  description: guide.description,
+  url: absUrl(path),
+  creator: orgRef(),
+  license: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  isAccessibleForFree: true,
+  ...(srcObj ? { isBasedOn: [srcObj] } : {}),
+  variableMeasured: [
+    { '@type': 'PropertyValue', name: 'Water surface elevation', unitText: 'feet above mean sea level' },
+    { '@type': 'PropertyValue', name: 'Boat ramp minimum launch elevation', unitText: 'feet above mean sea level' },
+  ],
+};
+
+const jsonLd = [
+  datasetLd,
+  faqLd(guide.faqs),
+  breadcrumbLd([
+    { name: 'Home', path: '/' },
+    { name: 'Guides', path: '/guides/boat-ramp-minimum-elevation/' },
+    { name: guide.shortLabel, path },
+  ]),
+];
+---
+
+<BaseLayout title={guide.title} description={guide.description} path={path} jsonLd={jsonLd}>
+  <div class="container">
+    <article class="prose s18-guide">
+      <nav class="s18-crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a> / <a href={`/lake/${guide.lakeSlug}/`}>{guide.lakeName}</a> / <span>{guide.shortLabel}</span>
+      </nav>
+
+      <h1>{guide.h1}</h1>
+
+      {guide.intro.map((p) => <p>{p}</p>)}
+
+      <section class="s18-live-card" aria-label="Live reservoir summary">
+        <div class="s18-stat">
+          <span class="s18-stat-k">Live surface elevation</span>
+          <span class="s18-stat-v">{liveElev != null ? `${fmtNum(liveElev, 2)} ft` : 'Pending feed'}</span>
+        </div>
+        <div class="s18-stat">
+          <span class="s18-stat-k">Full pool reference</span>
+          <span class="s18-stat-v">{fullPool != null ? `${fmtNum(fullPool, 0)} ft` : 'Not listed'}</span>
+        </div>
+        <div class="s18-stat">
+          <span class="s18-stat-k">Distance from full pool</span>
+          <span class="s18-stat-v">{belowFull != null ? `${fmtNum(belowFull, 1)} ft below` : (pctFull != null ? `${pctFull}% full` : 'n/a')}</span>
+        </div>
+        <div class="s18-stat">
+          <span class="s18-stat-k">Ramps above cutoff</span>
+          <span class="s18-stat-v">{openCount} of {rampRows.length}</span>
+        </div>
+        {pctFull != null && (
+          <div class="s18-stat">
+            <span class="s18-stat-k">Reservoir capacity</span>
+            <span class="s18-stat-v">{pctFull}% full</span>
+          </div>
+        )}
+        {delta24h != null && (
+          <div class="s18-stat">
+            <span class="s18-stat-k">24-hour change</span>
+            <span class="s18-stat-v">{delta24h >= 0 ? `+${fmtNum(delta24h, 2)} ft` : `${fmtNum(delta24h, 2)} ft`}</span>
+          </div>
+        )}
+      </section>
+      <p class="mut" style="font-size:13px;margin-top:6px;">
+        Gauge timestamp {asOfFmt}. Official operator {lake?.operator || guide.agencyName}. View the full <a href={`/lake/${guide.lakeSlug}/`}>{guide.lakeName} live gauge</a> or <a href={`/lake/${guide.lakeSlug}/chart/`}>historical chart</a>.
+      </p>
+
+      <AdSlot pos="top" />
+
+      <h2>Live boat ramp elevation status for {guide.lakeName}</h2>
+      <p>
+        Each row below compares the latest surface elevation against the published ramp floor. Always check local <a href={guide.agencyUrl} rel="nofollow noopener">{guide.agencyName}</a> advisories for debris, wind holds, or lane maintenance before driving out.
+      </p>
+
+      <div class="s18-table-wrap">
+        <table class="s18-ramp-tbl">
+          <thead>
+            <tr>
+              <th>Boat ramp</th>
+              <th>Min elevation</th>
+              <th>Status vs live water</th>
+              <th>Clearance</th>
+              <th>Local note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rampRows.map((row) => (
+              <tr>
+                <td><strong>{row.name}</strong></td>
+                <td><code>{fmtNum(row.minFt, 0)} ft</code></td>
+                <td><span class={`s18-badge ${row.statusClass}`}>{row.statusLabel}</span></td>
+                <td><code>{row.marginText}</code></td>
+                <td>{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>{guide.outlookHeading}</h2>
+      {guide.outlookBody.map((p) => <p>{p}</p>)}
+
+      <HistoryExportOffer
+        slug={guide.lakeSlug}
+        place="guide-s18"
+        refId={`s18_lln_${guide.slug}`}
+      />
+
+      <h2>Common questions about {guide.lakeName}</h2>
+      <div class="s18-faq-list">
+        {guide.faqs.map((item) => (
+          <details class="s18-faq-item" open>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <h2>More 2026 boat ramp and water level guides</h2>
+      <ul class="s18-related">
+        {otherGuides.map((g) => (
+          <li><a href={`/guides/${g.slug}/`}>{g.h1}</a></li>
+        ))}
+        <li><a href="/guides/boat-ramp-minimum-elevation/">What a boat ramp minimum elevation means</a></li>
+      </ul>
+
+      <AdSlot pos="end" />
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .s18-crumb { font-size: 13px; color: var(--t2); margin-bottom: 10px; }
+  .s18-crumb a { color: var(--teal-deep); text-decoration: none; }
+  .s18-crumb a:hover { text-decoration: underline; }
+  .s18-live-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 16px 0 8px;
+    padding: 14px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+  }
+  .s18-stat { display: flex; flex-direction: column; gap: 2px; }
+  .s18-stat-k { font-size: 12px; color: var(--t2); }
+  .s18-stat-v { font-size: 18px; font-weight: 700; color: var(--t1); }
+  .s18-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 14px 0 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    background: var(--card);
+  }
+  .s18-ramp-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    min-width: 560px;
+  }
+  .s18-ramp-tbl th, .s18-ramp-tbl td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .s18-ramp-tbl th {
+    background: rgba(0, 0, 0, 0.03);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--t2);
+  }
+  .s18-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .s18-st-open { background: #e3f5ec; color: #0f5132; }
+  .s18-st-warn { background: #fff3cd; color: #664d03; }
+  .s18-st-closed { background: #f8d7da; color: #842029; }
+  .s18-faq-list { display: grid; gap: 10px; margin: 12px 0 20px; }
+  .s18-faq-item {
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 10px 14px;
+    background: var(--card);
+  }
+  .s18-faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--t1);
+  }
+  .s18-faq-item p { margin: 8px 0 0; font-size: 14.5px; }
+  .s18-related { padding-left: 20px; }
+  .s18-related li { margin: 6px 0; }
+</style>
