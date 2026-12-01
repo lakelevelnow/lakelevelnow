@@ -208,8 +208,8 @@ const jsonLd = [
       <HistoryExportOffer
         slug={guide.lakeSlug}
         lakeName={guide.lakeName}
-        place="guide-s19"
-        refId={`s19_lln_${guide.slug}`}
+        place={guide.refPrefix === 's21' ? 'guide-s21' : 'guide-s19'}
+        refId={`${guide.refPrefix || 's19'}_lln_${guide.slug}`}
         fallbackElevFt={guide.fallbackElevFt ?? null}
         fallbackFullPoolFt={guide.fallbackFullPoolFt ?? null}
         fallbackAsOf={guide.fallbackAsOf}
