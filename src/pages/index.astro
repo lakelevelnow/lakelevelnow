@@ -20,8 +20,8 @@ import SampleTablePreview from '../components/SampleTablePreview.astro';
 import { CONTENT_CHECKED } from '../consts';
 
 const ALERTS_BUY = 'https://buy.stripe.com/8x25kE3seek8fopebb43S3R';
-const powellHxHref = `${hx.linkLake}?client_reference_id=s13_lln_home`;
-const alertsHomeHref = `${ALERTS_BUY}?client_reference_id=s13_lln_home_alerts`;
+const powellHxHref = `${hx.linkLake}?client_reference_id=s19_lln_home`;
+const alertsHomeHref = `${ALERTS_BUY}?client_reference_id=s19_lln_home_alerts`;
 const TOP4_SLUGS = ['lake-powell', 'san-luis-reservoir', 'don-pedro-lake', 'kentucky-lake'] as const;
 const top4Lakes = TOP4_SLUGS.map((s) => LAKES.find((l) => l.slug === s)).filter((l): l is NonNullable<typeof l> => !!l);
 
@@ -84,18 +84,18 @@ const almFeatureSentence = almFeature ? liveSentence(almFeature) : '';
       <h1>Live US lake &amp; reservoir water levels</h1>
       <p class="lead">Percent full and 30-day trend from USGS and CDEC gages, with a plain-English read on whether you can launch a boat.</p>
       {/* Sprint 13 S13-8: Concrete Value Proof & Offer Simplification + strict Bot Click-Gate */}
-      <div class="hero-offer" id="lake-checkout" data-alm-place="home-hero" data-cro="sprint13-s13-8-home"
+      <div class="hero-offer" id="lake-checkout" data-alm-place="home-hero" data-cro="sprint19-s19-2-home"
            data-s2-offer="lln-history-export-lake" data-s2-product="lln-history-export-lake" data-s2-price={String(hx.priceLakeUsd)}>
-        <p class="hero-offer-t"><strong>Live levels are free on every page.</strong> Need the historical CSV/XLSX dataset or 12-month ramp &amp; level alerts?</p>
+        <p class="hero-offer-t">Live levels are free on every page. Need the 3-tab historical CSV and Excel workbook or 12-month ramp alerts?</p>
         <ul class="home-proof">
-          <li><strong>Historical Level CSV + XLSX Export (${hx.priceLakeUsd} one-time):</strong> instant ZIP download for Lake Powell, Lake Mead, San Luis, Don Pedro &amp; 12 more reservoirs — ready for Excel, Sheets, or Python.</li>
-          <li><strong>12-Month Ramp &amp; Level Alerts ($19 one-time):</strong> up to 25 custom elevation thresholds across all {fresh.length} live lakes with daily or weekly summaries, no auto-renewal.</li>
+          <li>One-Lake 5-Year CSV + Excel Workbook (${hx.priceLakeUsd} once) with instant ZIP download for Lake Powell, Lake Mead, San Luis, Don Pedro, and 12 more reservoirs.</li>
+          <li>12-Month Ramp &amp; Level Alerts ($19 once) with up to 25 custom elevation thresholds across all {fresh.length} live lakes and no auto-renewal.</li>
         </ul>
         <SampleTablePreview slug="lake-powell" lakeName="Lake Powell" source="USBR/USGS" />
         <p class="home-trust">One-time · Instant download · Refund guarantee · Secure Stripe checkout shown as BeLikeNative / AUTOM8 LLC</p>
-        <div class="hero-offer-cta" data-cro="s13_lln_home_cta">
-          <a class="hero-offer-btn" href="#lake-checkout" data-checkout={powellHxHref} data-s8-offer="lln-history-export-lake" data-lake="home" data-cta="home_hero_hx" data-cro="s13_lln_home" rel="nofollow noopener">Download Historical CSV + XLSX — ${hx.priceLakeUsd}</a>
-          <a class="hero-offer-alt" href="#lake-checkout" data-checkout={alertsHomeHref} data-s8-offer="lake_alerts" data-lake="home_alerts" data-cta="home_hero_alerts" data-cro="s13_lln_home_alerts" rel="nofollow noopener">12-Month Ramp &amp; Level Alerts — $19</a>
+        <div class="hero-offer-cta" data-cro="s19_lln_home_cta">
+          <a class="hero-offer-btn" href="#lake-checkout" data-checkout={powellHxHref} data-s8-offer="lln-history-export-lake" data-lake="lake-powell" data-cta="home_hero_hx" data-cro="s19_lln_home" rel="nofollow noopener">Download Lake Powell 5-year CSV + Excel workbook, ${hx.priceLakeUsd} once</a>
+          <a class="hero-offer-alt" href="#lake-checkout" data-checkout={alertsHomeHref} data-s8-offer="lake_alerts" data-lake="home_alerts" data-cta="home_hero_alerts" data-cro="s19_lln_home_alerts" rel="nofollow noopener">12-Month Ramp &amp; Level Alerts, $19 once</a>
         </div>
         <noscript>
           <p class="home-trust">Enable JavaScript to open secure Stripe checkout.</p>

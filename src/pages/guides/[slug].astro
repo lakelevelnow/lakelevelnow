@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import HistoryExportOffer from '../../components/HistoryExportOffer.astro';
+import hx from '../../data/history-export.json';
 import { S18_GUIDES, type S18Guide } from '../../data/s18-guides';
 import { getLake, getReading, fmtNum, powellRamps } from '../../lib/lakes';
 import { absUrl, breadcrumbLd, faqLd, orgRef, sourceFor } from '../../lib/seo';
@@ -21,14 +22,16 @@ const { guide } = Astro.props;
 const path = `/guides/${guide.slug}/`;
 const lake = getLake(guide.lakeSlug);
 const reading = getReading(guide.lakeSlug);
-const liveElev = reading?.level_ft ?? null;
-const fullPool = lake?.full_pool_ft ?? null;
+const hasLakePage = Boolean(lake);
+const hasChartPage = hx.lakes.some((l) => l.slug === guide.lakeSlug);
+const liveElev = reading?.level_ft ?? guide.fallbackElevFt ?? null;
+const fullPool = lake?.full_pool_ft ?? guide.fallbackFullPoolFt ?? null;
 const belowFull = liveElev != null && fullPool != null ? Math.round((fullPool - liveElev) * 100) / 100 : null;
 const pctFull = reading?.pct_full ?? null;
 const delta24h = reading?.delta_24h ?? null;
-const asOfRaw = reading?.as_of ?? '';
+const asOfRaw = reading?.as_of ?? guide.fallbackAsOf ?? '';
 const asOfFmt = asOfRaw
-  ? new Date(asOfRaw).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  ? new Date(asOfRaw.length === 10 ? `${asOfRaw}T12:00:00Z` : asOfRaw).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
   : 'Latest gauge report';
 
 interface RampRow {
@@ -126,7 +129,7 @@ const jsonLd = [
   <div class="container">
     <article class="prose s18-guide">
       <nav class="s18-crumb" aria-label="Breadcrumb">
-        <a href="/">Home</a> / <a href={`/lake/${guide.lakeSlug}/`}>{guide.lakeName}</a> / <span>{guide.shortLabel}</span>
+        <a href="/">Home</a> / {hasLakePage ? <a href={`/lake/${guide.lakeSlug}/`}>{guide.lakeName}</a> : <a href="/lakes/">All lakes</a>} / <span>{guide.shortLabel}</span>
       </nav>
 
       <h1>{guide.h1}</h1>
@@ -164,7 +167,7 @@ const jsonLd = [
         )}
       </section>
       <p class="mut" style="font-size:13px;margin-top:6px;">
-        Gauge timestamp {asOfFmt}. Official operator {lake?.operator || guide.agencyName}. View the full <a href={`/lake/${guide.lakeSlug}/`}>{guide.lakeName} live gauge</a> or <a href={`/lake/${guide.lakeSlug}/chart/`}>historical chart</a>.
+        Gauge timestamp {asOfFmt}. Official operator {lake?.operator || guide.agencyName}.{hasLakePage && <> View the full <a href={`/lake/${guide.lakeSlug}/`}>{guide.lakeName} live gauge</a>{hasChartPage && <> or <a href={`/lake/${guide.lakeSlug}/chart/`}>historical chart</a></>}.</>}
       </p>
 
       <AdSlot pos="top" />
@@ -204,8 +207,14 @@ const jsonLd = [
 
       <HistoryExportOffer
         slug={guide.lakeSlug}
-        place="guide-s18"
-        refId={`s18_lln_${guide.slug}`}
+        lakeName={guide.lakeName}
+        place="guide-s19"
+        refId={`s19_lln_${guide.slug}`}
+        fallbackElevFt={guide.fallbackElevFt ?? null}
+        fallbackFullPoolFt={guide.fallbackFullPoolFt ?? null}
+        fallbackAsOf={guide.fallbackAsOf}
+        fallbackSource={guide.fallbackSource}
+        rampsOpenText={`${openCount} of ${rampRows.length} open`}
       />
 
       <h2>Common questions about {guide.lakeName}</h2>

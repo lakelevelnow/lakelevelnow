@@ -1,7 +1,7 @@
 ---
-// Sprint 13 S13-8: Concrete Value Proof & Offer Simplification ($9 Historical Level CSV/PDF Export).
+// Sprint 19 S19-2: First-Dollar Conversion Surgery ($9 One-Lake 5-Year CSV + Excel Workbook).
 // Strict Bot Click-Gate: href="#lake-checkout" + data-checkout="https://buy.stripe.com/..."
-// with client_reference_id=s13_lln_<slug>. Zero bare Stripe links in HTML.
+// with client_reference_id=s19_lln_<slug>. Zero bare Stripe links in HTML.
 import hx from '../data/history-export.json';
 import { getReading, getLake } from '../lib/lakes';
 import SampleTablePreview from './SampleTablePreview.astro';
@@ -9,62 +9,95 @@ import FreeSnapshotCsv from './FreeSnapshotCsv.astro';
 
 interface Props {
   slug?: string;
+  lakeName?: string;
   place: string;
   singleOffer?: boolean;
   refId?: string;
+  fallbackElevFt?: number | null;
+  fallbackFullPoolFt?: number | null;
+  fallbackAsOf?: string;
+  fallbackSource?: string;
+  rampsOpenText?: string;
 }
-const { slug, place, singleOffer = false, refId } = Astro.props;
-const lake = slug ? hx.lakes.find((l) => l.slug === slug) : undefined;
-const ctaText = lake
-  ? `Download ${lake.name} Historical CSV + XLSX ($${hx.priceLakeUsd})`
-  : `Download One Lake Historical CSV + XLSX ($${hx.priceLakeUsd})`;
+const {
+  slug,
+  lakeName,
+  place,
+  singleOffer = false,
+  refId,
+  fallbackElevFt = null,
+  fallbackFullPoolFt = null,
+  fallbackAsOf = '2026-11-30',
+  fallbackSource,
+  rampsOpenText,
+} = Astro.props;
+
+const hxLake = slug ? hx.lakes.find((l) => l.slug === slug) : undefined;
+const first = hxLake || hx.lakes[0];
+const targetSlug = slug || first.slug;
+const lakeEntry = getLake(targetSlug);
+const displayLakeName = hxLake?.name || lakeName || lakeEntry?.name || first.name;
+const ctaText = `Download ${displayLakeName} 5-year CSV + Excel workbook, $${hx.priceLakeUsd} once`;
+
 const yr = (s: string) => s.slice(0, 4);
 const span = (l: typeof hx.lakes[number]) =>
   `${yr(l.start)} to ${l.end.length === 7 ? new Date(l.end + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }) : new Date(l.end + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
-const first = lake || hx.lakes[0];
-const resolvedRef = refId || `s14_lln_${first.slug}`;
+
+const resolvedRef = refId || `s19_lln_${targetSlug}`;
 const lakeHref = `${hx.linkLake}?client_reference_id=${resolvedRef}`;
 const allHref = `${hx.linkAll}?client_reference_id=${resolvedRef}_all`;
-const emailId = `s14-hx-email-${place}-${first.slug}`;
-const reading = getReading(first.slug);
-const lakeEntry = getLake(first.slug);
+const emailId = `s19-hx-email-${place}-${targetSlug}`;
+const reading = getReading(targetSlug);
+const fullPoolFt = lakeEntry?.full_pool_ft ?? fallbackFullPoolFt ?? null;
+const sourceLabel = hxLake?.source || fallbackSource || (reading?.feed ? reading.feed.toUpperCase() : 'USGS/USBR');
+const isDedicatedLake = Boolean(slug);
 ---
-<section class="section lln-hx" id="lake-checkout" data-cro="sprint13-s13-8-history" data-alm-place={place}
+<section class="section lln-hx" id="lake-checkout" data-cro="sprint19-s19-2-history" data-alm-place={place}
   data-s2-offer="lln-history-export-lake" data-s2-product="lln-history-export-lake" data-s2-price={String(hx.priceLakeUsd)}>
-  {lake ? (
+  {hxLake ? (
     <>
-      <h2 style="margin-bottom:8px;">Download the {lake.name} historical level record ({yr(lake.start)}–{yr(lake.end)})</h2>
-      <p class="readable" style="font-size:15px;max-width:660px;">Every {lake.what} reading this site stores for {lake.name}: <strong>{lake.values.toLocaleString('en-US')} {lake.resolution} {lake.source} rows</strong> ({span(lake)}). Ready for Excel, Google Sheets, R, or Python.</p>
+      <h2 style="margin-bottom:8px;">Download the {hxLake.name} 5-year and historical CSV + Excel workbook ({yr(hxLake.start)} to {yr(hxLake.end)})</h2>
+      <p class="readable" style="font-size:15px;max-width:660px;">Get every {hxLake.what} reading this site stores for {hxLake.name}, covering {hxLake.values.toLocaleString('en-US')} {hxLake.resolution} {hxLake.source} rows ({span(hxLake)}) in a 3-tab Excel workbook and plain CSV.</p>
+    </>
+  ) : isDedicatedLake ? (
+    <>
+      <h2 style="margin-bottom:8px;">Download the {displayLakeName} 5-year CSV + Excel workbook</h2>
+      <p class="readable" style="font-size:15px;max-width:660px;">Compare daily {displayLakeName} elevations, pool deltas, boat ramp threshold dates, and 5-year seasonal averages offline in Excel, Google Sheets, R, or Python.</p>
     </>
   ) : (
     <>
-      <h2 style="margin-bottom:8px;">Historical lake level CSV + XLSX export</h2>
-      <p class="readable" style="font-size:15px;max-width:660px;">The stored level record of {hx.lakes.length} lakes as CSV + XLSX: 4 daily records (Mead from 1935, Buchanan from 1937, Travis from 1940, Powell from 1963) and 12 California reservoirs with monthly CDEC storage.</p>
-      <p style="font-size:14px;margin:8px 0 4px;"><label>Lake: <select class="lln-hx-pick" aria-label="Pick a lake">
-        {hx.lakes.map((l) => <option value={l.slug}>{l.name} ({l.resolution}, from {yr(l.start)})</option>)}
+      <h2 style="margin-bottom:8px;">Historical lake level CSV + Excel workbook export</h2>
+      <p class="readable" style="font-size:15px;max-width:660px;">Download the stored level record for {hx.lakes.length} major reservoirs as a 3-tab Excel workbook and CSV, covering 4 daily records (Mead from 1935, Buchanan from 1937, Travis from 1940, Powell from 1963) plus 12 California reservoirs.</p>
+      <p style="font-size:14px;margin:8px 0 4px;"><label>Choose a lake <select class="lln-hx-pick" aria-label="Pick a lake">
+        {hx.lakes.map((l) => <option value={l.slug} data-name={l.name}>{l.name} ({l.resolution}, from {yr(l.start)})</option>)}
       </select></label></p>
     </>
   )}
   <ul class="lln-proof">
-    <li><strong>Instant ZIP download</strong> immediately after checkout, with no account and no subscription.</li>
-    <li><strong>Clean CSV + Excel XLSX</strong> with {lake ? `${lake.values.toLocaleString('en-US')} ${lake.resolution} ${lake.source} rows` : 'full agency rows'}, yearly summary table, day-of-year percentiles, and a sourced README.</li>
-    <li><strong>Works offline forever</strong> in Excel, Google Sheets, R, or Python.</li>
+    <li>Instant ZIP download right after checkout, with no account and no recurring billing.</li>
+    <li>Includes Tab 1 Daily Elevation &amp; Pool Delta, Tab 2 Boat Ramp Open/Closed Threshold Dates, and Tab 3 5-Year YoY Seasonal Comparison.</li>
+    <li>Opens offline in Excel, Google Sheets, R, or Python with sourced agency timestamps.</li>
   </ul>
 
   <SampleTablePreview
-    slug={first.slug}
-    lakeName={first.name}
+    slug={targetSlug}
+    lakeName={displayLakeName}
     reading={reading}
-    fullPoolFt={lakeEntry?.full_pool_ft ?? null}
-    source={first.source}
+    fullPoolFt={fullPoolFt}
+    source={sourceLabel}
+    fallbackElevFt={fallbackElevFt}
+    fallbackAsOf={fallbackAsOf}
+    rampsOpenText={rampsOpenText}
   />
 
   <FreeSnapshotCsv
-    slug={first.slug}
-    lakeName={first.name}
+    slug={targetSlug}
+    lakeName={displayLakeName}
     reading={reading}
-    fullPoolFt={lakeEntry?.full_pool_ft ?? null}
-    source={first.source}
+    fullPoolFt={fullPoolFt}
+    source={sourceLabel}
+    fallbackElevFt={fallbackElevFt}
+    fallbackAsOf={fallbackAsOf}
   />
 
   <label class="lln-hx-email">Email for receipt &amp; backup download link (optional)
@@ -72,17 +105,17 @@ const lakeEntry = getLake(first.slug);
   </label>
   <p class="lln-trust">One-time · Instant download · Refund guarantee · Secure Stripe checkout shown as BeLikeNative / AUTOM8 LLC</p>
   <p class="lln-hx-cta" style="font-size:15px;margin-top:8px;">
-    <a class="btn lln-hx-buy" href="#lake-checkout" data-checkout={lakeHref} data-s8-email-from={`#${emailId}`} data-s8-offer="lln-history-export-lake" rel="nofollow noopener" data-lake={first.slug} data-cta="hx_lake_buy" data-cro={resolvedRef}>{ctaText}</a>
+    <a class="btn lln-hx-buy" href="#lake-checkout" data-checkout={lakeHref} data-s8-email-from={`#${emailId}`} data-s8-offer="lln-history-export-lake" rel="nofollow noopener" data-lake={targetSlug} data-cta="hx_lake_buy" data-cro={resolvedRef}>{ctaText}</a>
     {!singleOffer && (
-      <span style="margin-left:8px;">or <a class="lln-hx-all" href="#lake-checkout" data-checkout={allHref} data-s8-email-from={`#${emailId}`} data-s8-offer="lln-history-export" rel="nofollow noopener" data-lake={first.slug} data-cta="hx_all_buy" data-cro={`${resolvedRef}_all`}>all {hx.lakes.length} lakes, ${hx.priceAllUsd}</a></span>
+      <span style="margin-left:8px;">or <a class="lln-hx-all" href="#lake-checkout" data-checkout={allHref} data-s8-email-from={`#${emailId}`} data-s8-offer="lln-history-export" rel="nofollow noopener" data-lake={targetSlug} data-cta="hx_all_buy" data-cro={`${resolvedRef}_all`}>all {hx.lakes.length} lakes, ${hx.priceAllUsd}</a></span>
     )}
     <span class="lln-hx-msg" data-s8-msg role="status"></span>
   </p>
   <noscript>
     <p class="lln-noscript">Enable JavaScript to open secure Stripe checkout.</p>
   </noscript>
-  {!lake && (
-    <script is:inline>
+  {!isDedicatedLake && (
+    <script is:inline define:vars={{ priceUsd: hx.priceLakeUsd }}>
       (function () {
         var s = document.querySelector('.lln-hx-pick'), a = document.querySelector('.lln-hx-buy');
         if (!s || !a) return;
@@ -90,9 +123,12 @@ const lakeEntry = getLake(first.slug);
           var raw = a.getAttribute('data-checkout');
           if (!raw) return;
           var u = new URL(raw);
-          u.searchParams.set('client_reference_id', 's14_lln_' + s.value);
+          u.searchParams.set('client_reference_id', 's19_lln_' + s.value);
           a.setAttribute('data-checkout', u.toString());
           a.setAttribute('data-lake', s.value);
+          var opt = s.options[s.selectedIndex];
+          var name = (opt && opt.getAttribute('data-name')) || 'Lake';
+          a.textContent = 'Download ' + name + ' 5-year CSV + Excel workbook, $' + priceUsd + ' once';
         });
       })();
     </script>
