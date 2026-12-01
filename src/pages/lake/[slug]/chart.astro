@@ -13,6 +13,7 @@
 // first-fill boundary is stated next to every figure it shapes.
 import AdSlot from '../../../components/AdSlot.astro';
 import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
+import ChartExportJump from '../../../components/ChartExportJump.astro';
 import AlmanacContext from '../../../components/AlmanacContext.astro';
 import { getReading } from '../../../lib/lakes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -121,6 +122,7 @@ const ld = [articleLd, datasetLd, speakableLd(PATH), authorLd(),
 
     <div style="padding-top:16px;">
       <h1>{shortName} water level chart</h1>
+      <ChartExportJump slug={c.slug} />
       <p style="font-size:13px;color:var(--t2);margin-top:8px;">By <a href="/about/">Michael</a>, independent developer behind <a href="https://zovo.one" rel="noopener">zovo.one</a>. Latest CDEC month {c.latest.label}.</p>
     </div>
 

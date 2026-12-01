@@ -27,6 +27,7 @@ import AdSlot from '../../../components/AdSlot.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import AlmanacContext from '../../../components/AlmanacContext.astro';
 import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
+import ChartExportJump from '../../../components/ChartExportJump.astro';
 import {
   LAKES, getReading, fmtNum,
   TRAVIS_HISTORY, TRAVIS_HISTORY_MONTHLY, TRAVIS_HISTORY_SOURCE, TRAVIS_HISTORY_CATALOG,
@@ -174,6 +175,7 @@ const ld = [articleLd, datasetLd, speakableLd(PATH), authorLd(),
 
     <div style="padding-top:16px;">
       <h1>Lake Travis water level chart</h1>
+      <ChartExportJump slug="lake-travis" />
       <p style="font-size:13px;color:var(--t2);margin-top:8px;">By <a href="/about/">Michael</a>, independent developer behind <a href="https://zovo.one" rel="noopener">zovo.one</a>.{asOfFmt && ` Data checked ${asOfFmt}.`}</p>
     </div>
 

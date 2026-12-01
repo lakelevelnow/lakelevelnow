@@ -8,6 +8,7 @@
 import { LAKES, getReading } from '../../../lib/lakes';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
+import ChartExportJump from '../../../components/ChartExportJump.astro';
 import { breadcrumbLd, authorLd } from '../../../lib/seo';
 import history from '../../../data/buchanan-history.json';
 
@@ -128,6 +129,7 @@ const fmtDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en
 
   <article>
     <h1>Lake Buchanan water level history</h1>
+    <ChartExportJump slug="lake-buchanan" />
     <p class="byline">By <a href="/about/">Michael</a>, independent developer behind <a href="https://zovo.one" rel="noopener">zovo.one</a>.</p>
     <p class="readable">
       This page shows the Texas Water Development Board record for Lake Buchanan: {h.totalDays.toLocaleString('en-US')} rows from June 30, 1937 through {latestLabel}. The rows are not all daily. The first 86 rows, from June 30, 1937 to August 31, 1942, are mostly one row per month. Daily rows run without a break from September 30, 1942, except for 34 missing days from January 30 to March 3, 2016 and two single missing days in 2012. Statistics on this page are computed from the rows as they exist in the file. The record is

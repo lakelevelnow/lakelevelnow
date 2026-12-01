@@ -1,0 +1,54 @@
+---
+// Sprint 20 S20-8: Compact 1-line above-the-chart jump bar on all 16 /lake/[slug]/chart/ pages.
+// Smoothly scrolls to #lake-checkout (Free 7-day CSV + $9 5-year Excel workbook). Zero bare Stripe links.
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+<p class="chart-jump-strip" data-cro={`s20_lln_chart_jump_${slug}`}>
+  <a class="chart-jump-link" href="#lake-checkout" data-cta="chart_jump_export">
+    <span>Free 7-day CSV or full 5-year Excel workbook ($9)</span>
+    <span class="chart-jump-arrow" aria-hidden="true">&#8595;</span>
+  </a>
+</p>
+<style>
+  .chart-jump-strip {
+    margin: 10px 0 0;
+    max-width: 100%;
+  }
+  .chart-jump-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: var(--r-sm);
+    background: var(--card);
+    color: var(--teal-deep);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+  .chart-jump-link:hover {
+    background: var(--teal-bg);
+    color: var(--t1);
+    text-decoration: none;
+  }
+  .chart-jump-arrow {
+    flex: 0 0 auto;
+    font-weight: 700;
+  }
+  @media (max-width: 420px) {
+    .chart-jump-link {
+      width: 100%;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 8px 10px;
+    }
+  }
+</style>

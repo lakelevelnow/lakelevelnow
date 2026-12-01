@@ -26,6 +26,7 @@
 //   - No factual claim about what other trackers plot or how far back their charts go.
 import AdSlot from '../../../components/AdSlot.astro';
 import HistoryExportOffer from '../../../components/HistoryExportOffer.astro';
+import ChartExportJump from '../../../components/ChartExportJump.astro';
 import PosterOffer from '../../../components/PosterOffer.astro';
 import LevelAlerts from '../../../components/LevelAlerts.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
@@ -151,6 +152,7 @@ const ld = [articleLd, datasetLd, speakableLd(PATH), authorLd(),
 
     <div style="padding-top:16px;">
       <h1>Lake Powell water level chart</h1>
+      <ChartExportJump slug="lake-powell" />
       <p style="font-size:13px;color:var(--t2);margin-top:8px;">By <a href="/about/">Michael</a>, independent developer behind <a href="https://zovo.one" rel="noopener">zovo.one</a>.{asOfFmt && ` Data checked ${asOfFmt}.`}</p>
     </div>
 
