@@ -209,7 +209,7 @@ const jsonLd = [
         slug={guide.lakeSlug}
         lakeName={guide.lakeName}
         place={guide.refPrefix ? `guide-${guide.refPrefix}` : 'guide-s19'}
-        refId={`${guide.refPrefix || 's19'}_lln_${guide.slug}`}
+        refId={guide.refPrefix === 's23' ? `s23_lakelevelnow_${guide.slug}` : `${guide.refPrefix || 's19'}_lln_${guide.slug}`}
         fallbackElevFt={guide.fallbackElevFt ?? null}
         fallbackFullPoolFt={guide.fallbackFullPoolFt ?? null}
         fallbackAsOf={guide.fallbackAsOf}

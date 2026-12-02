@@ -1,0 +1,78 @@
+# LakeLevelNow
+
+> Live US lake and reservoir water levels, boat ramp minimum elevations, and downloadable historical CSV and Excel records from USGS, CDEC, USBR, TWDB, and USACE.
+
+## Key pages
+
+- [Home](https://lakelevelnow.com/) Live surface elevations across major US reservoirs.
+- [All lakes](https://lakelevelnow.com/lakes/) Complete directory of tracked US lakes and reservoirs.
+- [Texas lake levels](https://lakelevelnow.com/texas-lake-levels/) Live Texas reservoir storage and drought monitor.
+- [California lake levels](https://lakelevelnow.com/california-lake-levels/) Daily CDEC California reservoir summary.
+- [Lake Level Almanac](https://lakelevelnow.com/almanac/) Multi-decade daily CSV and Excel workbooks.
+- [Boat ramp minimum elevations](https://lakelevelnow.com/guides/boat-ramp-minimum-elevation/) Guide to reading concrete launch cutoffs.
+- [Dead pool and minimum power pool](https://lakelevelnow.com/guides/dead-pool-and-minimum-power-pool/) Definitions for major western reservoirs.
+- [Why lake elevations differ](https://lakelevelnow.com/guides/why-lake-elevations-differ/) Vertical datums and gauge timing explained.
+- [Sitemap](https://lakelevelnow.com/sitemap-index.xml) Full XML sitemap covering all 147 HTML pages.
+
+## 2026 reservoir and boat ramp guides (60 guides)
+
+- [Lake Mead boat ramps open in 2026](https://lakelevelnow.com/guides/lake-mead-boat-ramps-open-2026/)
+- [Lake Powell boat ramps open in 2026](https://lakelevelnow.com/guides/lake-powell-boat-ramps-open-2026/)
+- [Lake Travis boat ramps open in 2026](https://lakelevelnow.com/guides/lake-travis-boat-ramps-open-2026/)
+- [Shasta Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-shasta-water-level-2026/)
+- [Lake Oroville water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-oroville-water-level-2026/)
+- [Lake Lanier boat ramps open in 2026](https://lakelevelnow.com/guides/lake-lanier-boat-ramps-open-2026/)
+- [Lake Texoma boat ramps open in 2026](https://lakelevelnow.com/guides/lake-texoma-boat-ramps-open-2026/)
+- [Table Rock Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/table-rock-lake-water-level-2026/)
+- [Lake of the Ozarks water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-of-the-ozarks-water-level-2026/)
+- [Lake Tahoe boat ramps open in 2026](https://lakelevelnow.com/guides/lake-tahoe-boat-ramps-open-2026/)
+- [Folsom Lake boat ramps open in 2026](https://lakelevelnow.com/guides/folsom-lake-boat-ramps-open-2026/)
+- [Lake Berryessa water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-berryessa-water-level-2026/)
+- [Don Pedro Lake boat ramps open in 2026](https://lakelevelnow.com/guides/don-pedro-lake-boat-ramps-open-2026/)
+- [Kentucky Lake boat ramps open in 2026](https://lakelevelnow.com/guides/kentucky-lake-boat-ramps-open-2026/)
+- [Lake Havasu water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-havasu-water-level-2026/)
+- [Lake Conroe water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-conroe-water-level-2026/)
+- [Lake Ray Hubbard water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-ray-hubbard-water-level-2026/)
+- [Sam Rayburn Reservoir water level and boat ramps in 2026](https://lakelevelnow.com/guides/sam-rayburn-reservoir-level-2026/)
+- [Toledo Bend water level and boat ramps in 2026](https://lakelevelnow.com/guides/toledo-bend-water-level-2026/)
+- [Lake Hartwell water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-hartwell-water-level-2026/)
+- [Lake Murray water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-murray-water-level-2026/)
+- [Lake Norman water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-norman-water-level-2026/)
+- [Smith Mountain Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/smith-mountain-lake-level-2026/)
+- [Lake Cumberland water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-cumberland-water-level-2026/)
+- [Bull Shoals Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/bull-shoals-lake-water-level-2026/)
+- [Lake Ouachita water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-ouachita-water-level-2026/)
+- [Beaver Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/beaver-lake-water-level-2026/)
+- [Norfork Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/norfork-lake-water-level-2026/)
+- [Table Rock boat ramps open in 2026](https://lakelevelnow.com/guides/table-rock-boat-ramps-open-2026/)
+- [Lake Eufaula water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-eufaula-water-level-2026/)
+- [Grand Lake Oklahoma water level and boat ramps in 2026](https://lakelevelnow.com/guides/grand-lake-oklahoma-level-2026/)
+- [Lake Amador water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-amador-water-level-2026/)
+- [New Melones Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/new-melones-lake-level-2026/)
+- [Millerton Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/millerton-lake-water-level-2026/)
+- [Lake McClure water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-mcclure-water-level-2026/)
+- [Lake Martin Alabama water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-martin-alabama-level-2026/)
+- [Lake Guntersville water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-guntersville-level-2026/)
+- [Smith Lake Alabama water level and boat ramps in 2026](https://lakelevelnow.com/guides/smith-lake-alabama-level-2026/)
+- [Lake Allatoona water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-allatoona-water-level-2026/)
+- [Lake Oconee water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-oconee-water-level-2026/)
+- [Lake Sinclair water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-sinclair-water-level-2026/)
+- [Lake Keowee water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-keowee-water-level-2026/)
+- [Lake Jocassee water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-jocassee-water-level-2026/)
+- [Lake Greenwood water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-greenwood-water-level-2026/)
+- [Falls Lake NC water level and boat ramps in 2026](https://lakelevelnow.com/guides/falls-lake-nc-water-level-2026/)
+- [Canyon Lake TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/canyon-lake-tx-water-level-2026/)
+- [Medina Lake TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/medina-lake-tx-water-level-2026/)
+- [Lake Fork TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-fork-tx-water-level-2026/)
+- [Lake Belton TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-belton-tx-water-level-2026/)
+- [Lake Whitney TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-whitney-tx-water-level-2026/)
+- [Lake Amistad water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-amistad-water-level-2026/)
+- [Falcon Lake TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/falcon-lake-tx-water-level-2026/)
+- [Lake Buchanan TX water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-buchanan-tx-water-level-2026/)
+- [Lake Mohave water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-mohave-water-level-2026/)
+- [Pine Flat Lake water level and boat ramps in 2026](https://lakelevelnow.com/guides/pine-flat-lake-water-level-2026/)
+- [Lake Isabella water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-isabella-water-level-2026/)
+- [San Luis Reservoir water level and boat ramps in 2026](https://lakelevelnow.com/guides/san-luis-reservoir-level-2026/)
+- [Lake Cachuma water level and boat ramps in 2026](https://lakelevelnow.com/guides/lake-cachuma-water-level-2026/)
+- [Kerr Lake Buggs Island water level and boat ramps in 2026](https://lakelevelnow.com/guides/kerr-lake-buggs-island-level-2026/)
+- [Jordan Lake NC water level and boat ramps in 2026](https://lakelevelnow.com/guides/jordan-lake-nc-water-level-2026/)
