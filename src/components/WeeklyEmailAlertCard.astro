@@ -1,0 +1,275 @@
+---
+interface Props {
+  lakeName?: string;
+  lakeSlug?: string;
+  source: string;
+  levelSummary?: string | null;
+}
+
+const { lakeName, lakeSlug, source, levelSummary } = Astro.props;
+const safeSlug = lakeSlug || 'homepage';
+const displayLake = lakeName || 'US reservoirs';
+const cardId = `lln-weekly-alert-${safeSlug.replace(/[^a-z0-9-]/gi, '')}`;
+const inputId = `${cardId}-email`;
+const summaryText = lakeName
+  ? `Weekly lake level alerts for ${lakeName}${levelSummary ? ` (${levelSummary})` : ''}`
+  : 'Weekly US lake and reservoir level alerts';
+---
+
+<section
+  class="lln-wc"
+  id={cardId}
+  data-lln-weekly-capture
+  data-site="lakelevelnow.com"
+  data-source={source}
+  data-lake-slug={safeSlug}
+  data-lake-name={displayLake}
+  data-summary={summaryText}
+  aria-labelledby={`${cardId}-title`}
+>
+  <div class="lln-wc-inner">
+    <p class="lln-wc-kicker">Free weekly digest</p>
+    <h2 class="lln-wc-title" id={`${cardId}-title`}>Get free weekly lake level alerts</h2>
+    <p class="lln-wc-copy">
+      {lakeName
+        ? `Get one weekly email with the latest ${lakeName} water level, 7-day trend, and boat ramp status. Free to join and easy to leave any time.`
+        : 'Get one weekly email with US reservoir water levels, 7-day trends, and boat ramp updates. Free to join and easy to leave any time.'}
+    </p>
+    <form class="lln-wc-form" data-lln-weekly-form novalidate>
+      <label class="lln-wc-sr" for={inputId}>Email address</label>
+      <input
+        class="lln-wc-input"
+        id={inputId}
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        maxlength="200"
+        placeholder="you@example.com"
+        required
+      />
+      <input
+        type="text"
+        name="hp"
+        value=""
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        class="lln-wc-hp"
+      />
+      <button type="submit" class="lln-wc-btn">Send weekly alerts</button>
+    </form>
+    <p class="lln-wc-note">One email each week. No spam and no account needed.</p>
+    <p class="lln-wc-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  if (window.__llnWeeklyCaptureInit) return;
+  window.__llnWeeklyCaptureInit = 1;
+  var ENDPOINT = 'https://fleet-lead-capture.lipmichal.workers.dev/api/capture';
+
+  document.addEventListener('submit', function (ev) {
+    var form = ev.target;
+    if (!form || !form.matches || !form.matches('form[data-lln-weekly-form]')) return;
+    ev.preventDefault();
+
+    var card = form.closest('[data-lln-weekly-capture]');
+    if (!card) return;
+    if (form.elements.hp && form.elements.hp.value) return;
+
+    var emailInput = form.elements.email;
+    var statusEl = card.querySelector('.lln-wc-status');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var email = (emailInput && emailInput.value || '').trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      if (statusEl) {
+        statusEl.textContent = 'Enter a valid email address to subscribe.';
+        statusEl.className = 'lln-wc-status is-err';
+      }
+      if (emailInput) emailInput.focus();
+      return;
+    }
+
+    if (form.dataset.busy === '1') return;
+    form.dataset.busy = '1';
+    if (submitBtn) submitBtn.disabled = true;
+    if (statusEl) {
+      statusEl.textContent = 'Saving your alert...';
+      statusEl.className = 'lln-wc-status';
+    }
+
+    var lakeSlug = card.getAttribute('data-lake-slug') || 'homepage';
+    var lakeName = card.getAttribute('data-lake-name') || 'US reservoirs';
+    var source = card.getAttribute('data-source') || 'lln-weekly-alerts';
+    var summary = card.getAttribute('data-summary') || ('Weekly lake level alerts for ' + lakeName);
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: email,
+        site: 'lakelevelnow.com',
+        source: source,
+        slug: lakeSlug,
+        summary: summary,
+        payload: {
+          lake_name: lakeName,
+          lake_slug: lakeSlug,
+          page: window.location.pathname
+        },
+        hp: ''
+      })
+    })
+      .then(function (resp) {
+        return resp.json().catch(function () { return {}; }).then(function (data) {
+          return resp.ok && data && data.ok;
+        });
+      })
+      .then(function (ok) {
+        delete form.dataset.busy;
+        if (submitBtn) submitBtn.disabled = false;
+        if (!ok) {
+          if (statusEl) {
+            statusEl.textContent = 'We could not save your email right now. Try again in a minute.';
+            statusEl.className = 'lln-wc-status is-err';
+          }
+          return;
+        }
+        if (emailInput) emailInput.value = '';
+        if (statusEl) {
+          statusEl.textContent = 'You are subscribed. Check your inbox for your confirmation.';
+          statusEl.className = 'lln-wc-status is-ok';
+        }
+      })
+      .catch(function () {
+        delete form.dataset.busy;
+        if (submitBtn) submitBtn.disabled = false;
+        if (statusEl) {
+          statusEl.textContent = 'Network error. Try again in a minute.';
+          statusEl.className = 'lln-wc-status is-err';
+        }
+      });
+  });
+})();
+</script>
+
+<style>
+  .lln-wc {
+    margin: 24px 0;
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e4dfd8);
+    border-left: 4px solid var(--teal, #0a7362);
+    border-radius: var(--r, 10px);
+    padding: 20px 22px;
+  }
+  .lln-wc-inner {
+    max-width: 660px;
+  }
+  .lln-wc-kicker {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--teal, #0a7362);
+  }
+  .lln-wc-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--t1, #16282f);
+  }
+  .lln-wc-copy {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--t2, #5c6a70);
+  }
+  .lln-wc-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .lln-wc-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .lln-wc-input {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid var(--border, #e4dfd8);
+    border-radius: 7px;
+    background: var(--paper, #f4f1ec);
+    color: var(--t1, #16282f);
+    font: 15px/1.3 var(--sans, system-ui, sans-serif);
+  }
+  .lln-wc-input:focus {
+    outline: 2px solid var(--teal, #0a7362);
+    outline-offset: 1px;
+    background: #ffffff;
+  }
+  .lln-wc-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .lln-wc-btn {
+    flex: 0 0 auto;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--teal, #0a7362);
+    color: #ffffff;
+    font: 600 14px/1.3 var(--sans, system-ui, sans-serif);
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .lln-wc-btn:hover {
+    background: var(--teal-deep, #2f6258);
+  }
+  .lln-wc-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+  .lln-wc-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--t3, #8a949a);
+  }
+  .lln-wc-status {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 1.3em;
+    color: var(--t2, #5c6a70);
+  }
+  .lln-wc-status.is-ok {
+    color: var(--teal, #0a7362);
+  }
+  .lln-wc-status.is-err {
+    color: var(--burnt, #bb5a37);
+  }
+  @media (max-width: 520px) {
+    .lln-wc {
+      padding: 16px;
+    }
+    .lln-wc-btn {
+      width: 100%;
+    }
+  }
+</style>
