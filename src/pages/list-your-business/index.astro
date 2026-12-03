@@ -1,0 +1,368 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/list-your-business.css';
+import { breadcrumbLd, faqLd, absUrl, orgRef } from '../../lib/seo';
+import {
+  LISTING_SITE_DOMAIN,
+  LISTING_ENDPOINT,
+  SUPPORT_EMAIL,
+  LISTING_CATEGORIES,
+  LISTING_TIERS,
+  LISTING_FAQS,
+  resolveTierCheckoutUrl,
+} from '../../data/listing-offers';
+
+const pagePath = '/list-your-business/';
+const title = 'List your lake business ($15 once)';
+const description =
+  'List your marina, boat rental, fishing guide, or resort on LakeLevelNow. Standard listings start at $15 once, with Featured and Spotlight slots.';
+
+const tierLinks = Object.fromEntries(
+  LISTING_TIERS.map((t) => [t.id, resolveTierCheckoutUrl(t)])
+);
+
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'LakeLevelNow local business directory listings and sponsorships',
+  description,
+  url: absUrl(pagePath),
+  provider: orgRef(),
+  serviceType: 'Online business directory listing and sponsorship',
+  areaServed: 'US',
+  offers: LISTING_TIERS.map((t) => ({
+    '@type': 'Offer',
+    name: t.name,
+    price: String(t.priceUsd),
+    priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
+    url: absUrl(pagePath),
+    description: t.summary,
+  })),
+};
+
+const ld = [
+  serviceLd,
+  faqLd(LISTING_FAQS.map((f) => ({ q: f.q, a: f.a }))),
+  breadcrumbLd([
+    { name: 'Home', path: '/' },
+    { name: 'List your business', path: pagePath },
+  ]),
+];
+---
+
+<BaseLayout title={title} description={description} path={pagePath} jsonLd={ld}>
+  <div class="container lyb-wrap">
+    <div class="crumbs" style="padding-top:20px;">
+      <a href="/">Home</a><span class="sep">›</span>
+      <span>List your business</span>
+    </div>
+
+    <section class="lyb-hero">
+      <div class="lyb-kicker">
+        <span class="lyb-dot" aria-hidden="true"></span>
+        <span>LakeLevelNow business directory</span>
+      </div>
+      <h1>List your lake business on LakeLevelNow</h1>
+      <p class="lyb-lead">
+        Reach boaters, anglers, and weekend travelers checking live US lake levels before they launch. Standard directory listings cost $15 once, with optional monthly Featured and Spotlight slots.
+      </p>
+
+      <ol class="lyb-steps" aria-label="How listing works">
+        <li>
+          <span class="lyb-step-n">1</span>
+          <span>Pay once ($15) or choose a monthly slot through Stripe.</span>
+        </li>
+        <li>
+          <span class="lyb-step-n">2</span>
+          <span>Submit your business name, live website, and category in the form below.</span>
+        </li>
+        <li>
+          <span class="lyb-step-n">3</span>
+          <span>We verify your live site and publish your listing, usually the same day.</span>
+        </li>
+      </ol>
+
+      <div class="lyb-hero-actions">
+        <a class="lyb-btn lyb-btn-primary" href={tierLinks.listing}>
+          List your business ($15 once)
+        </a>
+        <a class="lyb-btn lyb-btn-ghost" href="#submit">Jump to submission form</a>
+        <a class="lyb-jump-link" href="#pricing">See Featured slots ($49/mo)</a>
+      </div>
+    </section>
+
+    <section class="lyb-section" aria-labelledby="preview-heading">
+      <div class="lyb-section-head">
+        <h2 id="preview-heading">How your listing appears on LakeLevelNow</h2>
+        <p>
+          Visitors browse by waterway category when planning a launch, rental, or fishing trip. Featured partners sit pinned above standard entries with a clean sponsored badge.
+        </p>
+      </div>
+
+      <div class="lyb-preview-box">
+        <div class="lyb-preview-bar">
+          <span class="lyb-preview-cat">Category preview / Marinas and slips</span>
+          <span class="lyb-preview-note">Illustrative layout</span>
+        </div>
+
+        <div class="lyb-preview-grid">
+          <div class="lyb-preview-card lyb-preview-featured">
+            <div class="lyb-preview-top">
+              <span class="lyb-pill lyb-pill-featured">Featured slot</span>
+              <span class="lyb-preview-meta">Pinned at top</span>
+            </div>
+            <h3>+ Your business here (Featured)</h3>
+            <p>
+              Highlight your marina, boat rental fleet, or guide service right where lake visitors check ramp and launch depth.
+            </p>
+            <div class="lyb-preview-foot">
+              <a href="#pricing">Reserve this Featured slot ($49/mo)</a>
+            </div>
+          </div>
+
+          <div class="lyb-preview-card">
+            <div class="lyb-preview-top">
+              <span class="lyb-pill">Example listing</span>
+              <span class="lyb-preview-meta">Marinas and slips</span>
+            </div>
+            <h3>Clearwater Cove Marina</h3>
+            <p>
+              Covered slips, fuel dock, and pump-out service open daily near the north launch ramp.
+            </p>
+            <div class="lyb-preview-foot">
+              <span class="lyb-preview-url">Direct outbound link to booking page</span>
+            </div>
+          </div>
+
+          <div class="lyb-preview-card">
+            <div class="lyb-preview-top">
+              <span class="lyb-pill">Example listing</span>
+              <span class="lyb-preview-meta">Boat rentals</span>
+            </div>
+            <h3>Red Rock Pontoon Rentals</h3>
+            <p>
+              Half-day and full-day pontoon and ski boat rentals with life jackets and safety gear included.
+            </p>
+            <div class="lyb-preview-foot">
+              <span class="lyb-preview-url">Direct outbound link to website</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lyb-section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="lyb-section-head">
+        <h2 id="pricing-heading">Simple listing and sponsorship pricing</h2>
+        <p>
+          Pick a one-time directory entry or reserve a monthly sponsorship slot. Every paid order goes through Stripe and includes a receipt to your email.
+        </p>
+      </div>
+
+      <div class="lyb-tier-grid">
+        {LISTING_TIERS.map((tier) => {
+          const href = tierLinks[tier.id];
+          const isFeatured = tier.id === 'featured';
+          return (
+            <article class={`lyb-tier-card${isFeatured ? ' is-featured' : ''}`} data-tier-card={tier.id}>
+              <div class="lyb-tier-head">
+                <span class="lyb-tier-billing">{tier.billingLabel}</span>
+                {tier.badge && <span class="lyb-pill lyb-pill-featured">{tier.badge}</span>}
+              </div>
+              <h3>{tier.name}</h3>
+              <div class="lyb-price-row">
+                <span class="lyb-price">${tier.priceUsd}</span>
+                <span class="lyb-period">{tier.pricePeriod}</span>
+              </div>
+              <p class="lyb-tier-summary">{tier.summary}</p>
+              <ul class="lyb-tier-list">
+                {tier.features.map((feat) => (
+                  <li>{feat}</li>
+                ))}
+              </ul>
+              <div class="lyb-tier-actions">
+                <a class={`lyb-btn ${isFeatured ? 'lyb-btn-primary' : 'lyb-btn-outline'}`} href={href}>
+                  {tier.ctaLabel}
+                </a>
+                <button
+                  type="button"
+                  class="lyb-select-btn"
+                  data-pick-tier={tier.id}
+                >
+                  Select in form below
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="lyb-section" id="submit" aria-labelledby="submit-heading">
+      <div class="lyb-section-head">
+        <h2 id="submit-heading">Submit your lake business details</h2>
+        <p>
+          Fill out this form right after checkout, or submit your details first and finish payment using the confirmation link. Every submission forwards straight to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+        </p>
+      </div>
+
+      <div class="lyb-form-card">
+        <form
+          id="lyb-listing-form"
+          class="lyb-form"
+          data-endpoint={LISTING_ENDPOINT}
+          data-site={LISTING_SITE_DOMAIN}
+          data-support-email={SUPPORT_EMAIL}
+          data-link-listing={tierLinks.listing}
+          data-link-featured={tierLinks.featured}
+          data-link-spotlight={tierLinks.spotlight}
+          novalidate
+        >
+          <div class="lyb-form-grid">
+            <div class="lyb-field">
+              <label for="lyb-business-name">Business name</label>
+              <input
+                id="lyb-business-name"
+                name="business_name"
+                type="text"
+                maxlength="120"
+                placeholder="Canyon View Marina"
+                required
+              />
+            </div>
+
+            <div class="lyb-field">
+              <label for="lyb-url">Live website URL</label>
+              <input
+                id="lyb-url"
+                name="url"
+                type="url"
+                maxlength="300"
+                placeholder="https://examplemarina.com"
+                required
+              />
+            </div>
+
+            <div class="lyb-field">
+              <label for="lyb-email">Owner email address</label>
+              <input
+                id="lyb-email"
+                name="email"
+                type="email"
+                maxlength="200"
+                autocomplete="email"
+                placeholder="owner@examplemarina.com"
+                required
+              />
+            </div>
+
+            <div class="lyb-field">
+              <label for="lyb-category">Category</label>
+              <select id="lyb-category" name="category" required>
+                <option value="">Choose a category</option>
+                {LISTING_CATEGORIES.map((cat) => (
+                  <option value={cat}>{cat}</option>
+                ))}
+              </select>
+            </div>
+
+            <div class="lyb-field">
+              <label for="lyb-tier">Selected tier</label>
+              <select id="lyb-tier" name="tier" required>
+                <option value="listing">Standard listing ($15 once)</option>
+                <option value="featured">Featured category slot ($49/mo)</option>
+                <option value="spotlight">Spotlight hub placement ($149/mo)</option>
+              </select>
+            </div>
+
+            <div class="lyb-field">
+              <label for="lyb-stripe-ref">Stripe receipt reference (optional)</label>
+              <input
+                id="lyb-stripe-ref"
+                name="stripe_ref"
+                type="text"
+                maxlength="120"
+                placeholder="ch_... or receipt number if already paid"
+              />
+            </div>
+          </div>
+
+          <div class="lyb-field">
+            <label for="lyb-summary">One-line summary (up to 200 characters)</label>
+            <input
+              id="lyb-summary"
+              name="summary"
+              type="text"
+              maxlength="200"
+              placeholder="Full-service marina on Lake Powell with slip rentals, fuel dock, and pontoon charters."
+              required
+            />
+          </div>
+
+          <div class="lyb-field">
+            <label for="lyb-description">Short overview (up to 1,000 characters)</label>
+            <textarea
+              id="lyb-description"
+              name="description"
+              rows="4"
+              maxlength="1000"
+              placeholder="Share which lakes you serve, your main services, seasonal hours, and what makes your operation helpful for boaters or anglers."
+              required
+            ></textarea>
+          </div>
+
+          <div class="lyb-hp" aria-hidden="true">
+            <label for="lyb-hp-input">Leave this field blank</label>
+            <input id="lyb-hp-input" name="hp" type="text" value="" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="lyb-form-actions">
+            <button type="submit" class="lyb-btn lyb-btn-primary" id="lyb-submit-btn">
+              Submit listing for review
+            </button>
+            <span class="lyb-form-note">
+              Sent directly to {SUPPORT_EMAIL} with your email set as Reply-To.
+            </span>
+          </div>
+
+          <p class="lyb-status" id="lyb-form-error" role="alert" hidden></p>
+        </form>
+
+        <div class="lyb-confirm" id="lyb-confirm-box" role="status" aria-live="polite" hidden>
+          <h3>Submission received</h3>
+          <p>
+            Your business details were sent to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. We check every submitted website by hand and usually publish verified listings the same day.
+          </p>
+          <div class="lyb-confirm-summary" id="lyb-confirm-details"></div>
+          <p class="lyb-confirm-pay" id="lyb-confirm-pay-note">
+            If you haven't completed payment yet, use the button below so we can match your listing and publish it right away.
+          </p>
+          <div class="lyb-confirm-actions">
+            <a class="lyb-btn lyb-btn-primary" id="lyb-confirm-pay-link" href={tierLinks.listing}>
+              Complete payment for your selected tier
+            </a>
+            <button type="button" class="lyb-btn lyb-btn-ghost" id="lyb-reset-btn">
+              Submit another business
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lyb-section" id="faq" aria-labelledby="faq-heading">
+      <div class="lyb-section-head">
+        <h2 id="faq-heading">Common questions about business listings</h2>
+      </div>
+      <div class="lyb-faq-list">
+        {LISTING_FAQS.map((item) => (
+          <div class="faq-item">
+            <div class="q">{item.q}</div>
+            <div class="a">{item.a}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+  <script is:inline defer src="/assets/js/list-your-business.js?v=1"></script>
+</BaseLayout>
