@@ -22,9 +22,15 @@ export const LISTING_SITE_DOMAIN = 'lakelevelnow.com';
 export const LISTING_ENDPOINT = 'https://fleet-lead-capture.lipmichal.workers.dev/api/submit-listing';
 export const SUPPORT_EMAIL = 'support@zovo.one';
 
-export const STRIPE_LISTING_URL = (import.meta.env.PUBLIC_STRIPE_LISTING_URL || '').trim();
-export const STRIPE_FEATURED_URL = (import.meta.env.PUBLIC_STRIPE_FEATURED_URL || '').trim();
-export const STRIPE_SPOTLIGHT_URL = (import.meta.env.PUBLIC_STRIPE_SPOTLIGHT_URL || '').trim();
+export const STRIPE_LISTING_URL = (
+  import.meta.env.PUBLIC_STRIPE_LISTING_URL || 'https://buy.stripe.com/14AbJ20g2a3S2BD8QR43T2c'
+).trim();
+export const STRIPE_FEATURED_URL = (
+  import.meta.env.PUBLIC_STRIPE_FEATURED_URL || 'https://buy.stripe.com/aFaeVe0g2focccdgjj43T2d'
+).trim();
+export const STRIPE_SPOTLIGHT_URL = (
+  import.meta.env.PUBLIC_STRIPE_SPOTLIGHT_URL || 'https://buy.stripe.com/28E5kE8My3Fugst6IJ43T2e'
+).trim();
 
 export const LISTING_CATEGORIES: readonly string[] = [
   'Marinas and slips',
